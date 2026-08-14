@@ -1,0 +1,107 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-text: #1a1c23;
+  --color-muted: #8a8f9c;
+  --color-border: #e2e5eb;
+  --color-bg: #f4f5f8;
+  --color-surface: #ffffff;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+}
+
+/* ---------- Page ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  font: 400 1rem/1.5 var(--font-family);
+  background: var(--color-bg);
+  padding: 24px;
+}
+
+/* ---------- Block: form ---------- */
+.form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: clamp(24px, 6vw, 32px);
+  box-shadow: 0 1px 2px rgba(20, 20, 43, .04), 0 12px 28px rgba(20, 20, 43, .06);
+}
+
+/* ---------- Element: title ---------- */
+.form__title {
+  font: 700 1.75rem/1.25 var(--font-family);
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+/* ---------- Element: input (compartido por input y textarea) ---------- */
+.form__input {
+  width: 100%;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 12px 14px;
+  outline: none;
+  resize: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.form__input::placeholder {
+  color: var(--color-muted);
+}
+
+.form__input:focus {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.form__input--textarea {
+  min-height: 110px;
+}
+
+/* ---------- Element: submit ---------- */
+.form__submit {
+  font: 600 .95rem/1 var(--font-family);
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+
+.form__submit:hover {
+  background: var(--color-accent-hover);
+}
+
+.form__submit:active {
+  transform: scale(.98);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 400px) {
+  .form {
+    border-radius: 10px;
+    gap: 12px;
+  }
+}
